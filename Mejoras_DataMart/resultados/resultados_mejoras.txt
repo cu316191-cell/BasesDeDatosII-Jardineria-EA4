@@ -1,0 +1,90 @@
+RESULTADOS DE LAS MEJORAS AL DATA MART (retroalimentación de la EA3)
+
+==================== 01_vista_cliente_transformado.sql ====================
++------------+----------+
+| pais       | clientes |
++------------+----------+
+| Australia  |        2 |
+| EEUU       |        4 |
+| España     |       27 |
+| Francia    |        2 |
+| Inglaterra |        1 |
++------------+----------+
++---------------------+----------+
+| region              | clientes |
++---------------------+----------+
+| Barcelona           |        1 |
+| Cadiz               |        1 |
+| Canarias            |        1 |
+| Cataluña            |        2 |
+| Fuenlabrada         |        1 |
+| Islas Canarias      |        1 |
+| London              |        1 |
+| Madrid              |       20 |
+| Miami               |        1 |
+| Nueva Gales del Sur |        2 |
+| Sin región          |        5 |
++---------------------+----------+
+
+==================== 02_crear_dim_cliente.sql ====================
+
+==================== 03_cargar_dim_cliente.sql ====================
++-----------------------+------------------+--------------------+
+| clientes_en_dimension | ventas_en_hechos | ventas_sin_cliente |
++-----------------------+------------------+--------------------+
+|                    36 |              285 |                  0 |
++-----------------------+------------------+--------------------+
+
+==================== 04_corregir_tildes_dim_producto.sql ====================
++--------------------+---------------------------------------+
+| codigo_producto_bk | nombre                                |
++--------------------+---------------------------------------+
+| OR-127             | Camelia japonica                      |
+| OR-128             | Camelia japonica ejemplar             |
+| OR-129             | Camelia japonica ejemplar             |
+| OR-144             | Wisteria Sinensis INJERTADAS DECÃ“    |
++--------------------+---------------------------------------+
++------------------------------+
+| productos_con_tildes_danadas |
++------------------------------+
+|                            0 |
++------------------------------+
++--------------------+------------------------------------+
+| codigo_producto_bk | nombre                             |
++--------------------+------------------------------------+
+| OR-127             | Camelia japonica                   |
+| OR-144             | Wisteria Sinensis INJERTADAS DECÓ  |
++--------------------+------------------------------------+
+
+==================== 05_consultas_por_cliente_y_vendedor.sql ====================
++-------------------------+-------------+---------+---------------+
+| nombre_cliente          | ciudad      | pais    | importe_total |
++-------------------------+-------------+---------+---------------+
+| Jardin de Flores        | Madrid      | España  |      74108.00 |
+| Agrojardin              | Getafe      | España  |      10733.00 |
+| Lasas S.A.              | Fuenlabrada | España  |       8680.00 |
+| Campohermoso            | Fuenlabrada | España  |       8543.00 |
+| Jardinerías Matías SL   | Madrid      | España  |       6492.00 |
++-------------------------+-------------+---------+---------------+
++------------+----------+---------------+
+| pais       | clientes | importe_total |
++------------+----------+---------------+
+| España     |       13 |     129438.00 |
+| EEUU       |        3 |       8129.00 |
+| Inglaterra |        1 |       4519.00 |
+| Australia  |        1 |       1233.00 |
++------------+----------+---------------+
++-------------------------+----------+---------------+
+| representante_ventas    | clientes | importe_total |
++-------------------------+----------+---------------+
+| Julian Bellinelli       |        4 |      93393.00 |
+| Mariano López           |        2 |      12690.00 |
+| Felipe Rosas            |        3 |       9615.00 |
+| Lucio Campoamor         |        1 |       6492.00 |
+| Lorena Paxton           |        2 |       6279.00 |
+| Emmanuel Magaña         |        2 |       5324.00 |
+| Michael Bolton          |        1 |       4519.00 |
+| José Manuel Martinez    |        1 |       1924.00 |
+| Walter Santiago Sanchez |        1 |       1850.00 |
+| Mariko Kishi            |        1 |       1233.00 |
++-------------------------+----------+---------------+
