@@ -8,31 +8,23 @@ SET NAMES utf8mb4;
 USE staging_jardineria;
 SET SQL_SAFE_UPDATES = 0;   -- MySQL Workbench bloquea UPDATE sin llave si no se apaga
 
--- Arreglo de las letras dañadas (por ejemplo "Sin regiÃ³n" -> "Sin región").
--- El texto se guardó con la codificación equivocada; aquí se lee de nuevo
--- con la codificación correcta.
+-- 1. Letras dañadas: se cambia cada letra mal guardada por la correcta
+--    (por ejemplo "Ã³" por "ó" y "Ã“" por "Ó").
 UPDATE stg_cliente
-SET region = CONVERT(CAST(CONVERT(region USING latin1) AS BINARY) USING utf8mb4)
-WHERE region COLLATE utf8mb4_bin LIKE '%Ã%';
-
-UPDATE stg_cliente
-SET nombre_cliente = CONVERT(CAST(CONVERT(nombre_cliente USING latin1) AS BINARY) USING utf8mb4)
-WHERE nombre_cliente COLLATE utf8mb4_bin LIKE '%Ã%';
-
-UPDATE stg_cliente
-SET ciudad = CONVERT(CAST(CONVERT(ciudad USING latin1) AS BINARY) USING utf8mb4)
-WHERE ciudad COLLATE utf8mb4_bin LIKE '%Ã%';
+SET nombre_cliente = REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(nombre_cliente,'Ã¡','á'),'Ã©','é'),'Ã­','í'),'Ã³','ó'),'Ãº','ú'),'Ã±','ñ'),'Ã“','Ó'),'Ã ','á'),
+    ciudad         = REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(ciudad,'Ã¡','á'),'Ã©','é'),'Ã­','í'),'Ã³','ó'),'Ãº','ú'),'Ã±','ñ'),'Ã“','Ó'),'Ã ','á'),
+    region         = REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(region,'Ã¡','á'),'Ã©','é'),'Ã­','í'),'Ã³','ó'),'Ãº','ú'),'Ã±','ñ'),'Ã“','Ó'),'Ã ','á'),
+    pais           = REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(pais,'Ã¡','á'),'Ã©','é'),'Ã­','í'),'Ã³','ó'),'Ãº','ú'),'Ã±','ñ'),'Ã“','Ó'),'Ã ','á')
+WHERE CONCAT_WS('|', nombre_cliente, ciudad, region, pais) COLLATE utf8mb4_bin LIKE '%Ã%';
 
 UPDATE stg_producto
-SET nombre = CONVERT(CAST(CONVERT(nombre USING latin1) AS BINARY) USING utf8mb4)
-WHERE nombre COLLATE utf8mb4_bin LIKE '%Ã%';
+SET nombre    = REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(nombre,'Ã¡','á'),'Ã©','é'),'Ã­','í'),'Ã³','ó'),'Ãº','ú'),'Ã±','ñ'),'Ã“','Ó'),'Ã ','á'),
+    categoria = REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(categoria,'Ã¡','á'),'Ã©','é'),'Ã­','í'),'Ã³','ó'),'Ãº','ú'),'Ã±','ñ'),'Ã“','Ó'),'Ã ','á'),
+    proveedor = REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(proveedor,'Ã¡','á'),'Ã©','é'),'Ã­','í'),'Ã³','ó'),'Ãº','ú'),'Ã±','ñ'),'Ã“','Ó'),'Ã ','á')
+WHERE CONCAT_WS('|', nombre, categoria, proveedor) COLLATE utf8mb4_bin LIKE '%Ã%';
 
-UPDATE stg_producto
-SET proveedor = CONVERT(CAST(CONVERT(proveedor USING latin1) AS BINARY) USING utf8mb4)
-WHERE proveedor COLLATE utf8mb4_bin LIKE '%Ã%';
-
--- Países con un solo nombre. Se usan los nombres que ya tiene la tabla
--- oficina de la base jardineria (España, EEUU, Francia, Inglaterra, Australia).
+-- 2. Países con un solo nombre. Se usan los nombres que ya tiene la tabla
+--    oficina de la base jardineria (España, EEUU, Francia, Inglaterra, Australia).
 UPDATE stg_cliente
 SET pais = CASE pais
              WHEN 'Spain'          THEN 'España'
@@ -57,5 +49,4 @@ FROM stg_cliente
 WHERE pais NOT IN (SELECT DISTINCT pais FROM jardineria.oficina);
 
 SELECT pais, COUNT(*) AS clientes FROM stg_cliente GROUP BY pais ORDER BY pais;
-SELECT region, COUNT(*) AS clientes FROM stg_cliente GROUP BY region ORDER BY region;
 SELECT codigo_producto_bk, nombre FROM stg_producto WHERE codigo_producto_bk = 'OR-144';
