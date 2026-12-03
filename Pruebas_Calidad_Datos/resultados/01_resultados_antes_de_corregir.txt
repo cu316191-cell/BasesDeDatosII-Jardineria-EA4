@@ -1,0 +1,138 @@
+RESULTADOS DE LAS PRUEBAS DE CALIDAD - ANTES DE CORREGIR
+Bases: jardineria y staging_jardineria (cargadas desde las copias de seguridad del EA2)
+
+==================== 01_conteos_y_conciliacion.sql ====================
++--------------------------------+--------+---------+--------+
+| prueba                         | origen | staging | estado |
++--------------------------------+--------+---------+--------+
+| 1.1 Productos                  |    276 |     276 | OK     |
+| 1.2 Clientes                   |     36 |      36 | OK     |
+| 1.3 Fechas de pedido distintas |     73 |      73 | OK     |
+| 1.4 Líneas de venta            |    285 |     285 | OK     |
++--------------------------------+--------+---------+--------+
++------------------------------+-----------+-----------+--------+
+| prueba                       | origen    | staging   | estado |
++------------------------------+-----------+-----------+--------+
+| 1.5 Unidades vendidas (suma) |   8037.00 |   8037.00 | OK     |
+| 1.6 Dinero vendido (suma)    | 206523.00 | 206523.00 | OK     |
++------------------------------+-----------+-----------+--------+
+
+==================== 02_completitud.sql ====================
++------------------------------------------------------+--------------------+
+| prueba                                               | filas_con_problema |
++------------------------------------------------------+--------------------+
+| 2.1 stg_producto: nombre, categoría o precio vacío   |                  0 |
+| 2.2 stg_producto: proveedor vacío                    |                  0 |
+| 2.3 stg_cliente: nombre o ciudad vacío               |                  0 |
+| 2.4 stg_cliente: región vacía                        |                  0 |
+| 2.5 stg_cliente: país vacío                          |                  0 |
+| 2.6 stg_tiempo: algún dato de la fecha vacío         |                  0 |
+| 2.7 stg_ventas: algún dato de la venta vacío         |                  0 |
++------------------------------------------------------+--------------------+
++-------------------------------------+-------+
+| revision                            | filas |
++-------------------------------------+-------+
+| 2.8 Clientes del origen sin región  |     5 |
+| 2.9 Clientes del origen sin país    |     0 |
++-------------------------------------+-------+
+
+==================== 03_unicidad.sql ====================
++-------------------------------------------------------+-----------+
+| prueba                                                | repetidos |
++-------------------------------------------------------+-----------+
+| 3.1 stg_producto: código repetido                     |         0 |
+| 3.2 stg_cliente: id de cliente repetido               |         0 |
+| 3.3 stg_tiempo: fecha repetida                        |         0 |
+| 3.4 stg_ventas: mismo producto dos veces en un pedido |         0 |
+| 3.5 stg_cliente: mismo cliente con dos id distintos   |         1 |
++-------------------------------------------------------+-----------+
++------------+----------------+-------------+------------------+-------------+---------+
+| ID_cliente | nombre_cliente | telefono    | linea_direccion1 | ciudad      | pedidos |
++------------+----------------+-------------+------------------+-------------+---------+
+|          5 | Lasas S.A.     | 34916540145 | C/Leganes 15     | Fuenlabrada |       5 |
+|         11 | Lasas S.A.     | 34916540145 | C/Leganes 15     | Fuenlabrada |       0 |
++------------+----------------+-------------+------------------+-------------+---------+
+
+==================== 04_integridad_referencial.sql ====================
++-------------------------------------------------------+--------------------+
+| prueba                                                | filas_con_problema |
++-------------------------------------------------------+--------------------+
+| 4.1 Ventas con producto que no existe en stg_producto |                  0 |
+| 4.2 Ventas con cliente que no existe en stg_cliente   |                  0 |
+| 4.3 Ventas con fecha que no existe en stg_tiempo      |                  0 |
+| 4.4 Productos del origen con categoría que no existe  |                  0 |
+| 4.5 Pedidos del origen sin ningún producto            |                 13 |
++-------------------------------------------------------+--------------------+
++-----------+--------------+-----------+------------+
+| ID_pedido | fecha_pedido | estado    | ID_cliente |
++-----------+--------------+-----------+------------+
+|         5 | 2008-11-09   | Entregado |          1 |
+|         6 | 2008-12-22   | Entregado |          1 |
+|         7 | 2009-01-15   | Pendiente |          3 |
+|        69 | 2009-01-03   | Pendiente |         15 |
+|        70 | 2008-12-15   | Entregado |         15 |
+|        71 | 2009-01-12   | Entregado |         28 |
+|        72 | 2009-01-25   | Pendiente |         28 |
+|        73 | 2009-01-18   | Rechazado |         28 |
+|        84 | 2008-10-08   | Entregado |         35 |
+|        85 | 2009-01-08   | Pendiente |         35 |
+|        86 | 2009-02-15   | Pendiente |         16 |
+|        87 | 2009-01-10   | Entregado |         16 |
+|        88 | 2009-03-07   | Rechazado |         16 |
++-----------+--------------+-----------+------------+
+
+==================== 05_validez_y_consistencia.sql ====================
++-------------------------------------------------------------------------------+--------------------+
+| prueba                                                                        | filas_con_problema |
++-------------------------------------------------------------------------------+--------------------+
+| 5.1 Ventas con cantidad cero o negativa                                       |                  0 |
+| 5.2 Ventas con precio cero o negativo                                         |                  0 |
+| 5.3 Ventas con total mal calculado (cantidad x precio)                        |                  0 |
+| 5.4 Productos con precio cero o negativo                                      |                  0 |
+| 5.5 Ventas con estado fuera de la lista (Entregado, Pendiente, Rechazado)     |                  0 |
+| 5.6 stg_tiempo: id_fecha no coincide con la fecha                             |                  0 |
+| 5.7 stg_tiempo: día, mes, trimestre o año no coinciden con la fecha           |                  0 |
+| 5.8 Textos con letras dañadas (tildes mal guardadas) en staging               |                  6 |
+| 5.9 Textos con letras dañadas en productos del origen                         |                  4 |
+| 5.10 Pedidos con fecha esperada antes de la fecha del pedido                  |                  4 |
+| 5.11 Pedidos entregados antes de la fecha del pedido                          |                  3 |
+| 5.12 Pedidos "Entregado" sin fecha de entrega                                 |                  3 |
+| 5.13 Pedidos "Pendiente" que ya tienen fecha de entrega                       |                  9 |
+| 5.14 Clientes en staging con un país escrito distinto al de la tabla oficina  |                 34 |
++-------------------------------------------------------------------------------+--------------------+
++----------------------+----------------+-------+
+| origen               | pais           | filas |
++----------------------+----------------+-------+
+| cliente (staging)    | Australia      |     2 |
+| cliente (staging)    | France         |     2 |
+| cliente (staging)    | Spain          |    27 |
+| cliente (staging)    | United Kingdom |     1 |
+| cliente (staging)    | USA            |     4 |
+| oficina (jardineria) | Australia      |     1 |
+| oficina (jardineria) | EEUU           |     2 |
+| oficina (jardineria) | España         |     3 |
+| oficina (jardineria) | Francia        |     1 |
+| oficina (jardineria) | Inglaterra     |     1 |
+| oficina (jardineria) | Japón          |     1 |
++----------------------+----------------+-------+
++--------------+--------+---------------------------------------+
+| tabla        | llave  | texto                                 |
++--------------+--------+---------------------------------------+
+| stg_cliente  | 1      | Sin regiÃ³n                           |
+| stg_cliente  | 3      | Sin regiÃ³n                           |
+| stg_cliente  | 4      | Sin regiÃ³n                           |
+| stg_cliente  | 31     | Sin regiÃ³n                           |
+| stg_cliente  | 32     | Sin regiÃ³n                           |
+| stg_producto | OR-144 | Wisteria Sinensis INJERTADAS DECÃ“    |
++--------------+--------+---------------------------------------+
++-----------+--------------+----------------+---------------+-----------+
+| ID_pedido | fecha_pedido | fecha_esperada | fecha_entrega | estado    |
++-----------+--------------+----------------+---------------+-----------+
+|        24 | 2009-02-07   | 2009-02-13     | NULL          | Entregado |
+|        42 | 2009-04-01   | 2009-03-04     | 2009-03-07    | Entregado |
+|        43 | 2009-04-03   | 2009-03-04     | 2009-03-05    | Rechazado |
+|        44 | 2009-04-15   | 2009-03-17     | 2009-03-17    | Entregado |
+|        64 | 2009-02-07   | 2009-02-13     | NULL          | Entregado |
+|        75 | 2009-01-24   | 2009-01-28     | NULL          | Entregado |
+|        77 | 2009-02-07   | 2008-02-17     | NULL          | Pendiente |
++-----------+--------------+----------------+---------------+-----------+
