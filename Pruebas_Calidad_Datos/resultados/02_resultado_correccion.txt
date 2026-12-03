@@ -19,21 +19,6 @@ RESULTADO DEL SCRIPT 06_correccion_staging.sql
 | Francia    |        2 |
 | Inglaterra |        1 |
 +------------+----------+
-+---------------------+----------+
-| region              | clientes |
-+---------------------+----------+
-| Barcelona           |        1 |
-| Cadiz               |        1 |
-| Canarias            |        1 |
-| Cataluña            |        2 |
-| Fuenlabrada         |        1 |
-| Islas Canarias      |        1 |
-| London              |        1 |
-| Madrid              |       20 |
-| Miami               |        1 |
-| Nueva Gales del Sur |        2 |
-| Sin región          |        5 |
-+---------------------+----------+
 +--------------------+------------------------------------+
 | codigo_producto_bk | nombre                             |
 +--------------------+------------------------------------+

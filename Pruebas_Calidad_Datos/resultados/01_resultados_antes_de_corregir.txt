@@ -1,5 +1,5 @@
 RESULTADOS DE LAS PRUEBAS DE CALIDAD - ANTES DE CORREGIR
-Bases: jardineria y staging_jardineria (cargadas desde las copias de seguridad del EA2)
+Bases: jardineria, staging_jardineria y dm_jardineria, cargadas desde las copias de seguridad más recientes (EA3)
 
 ==================== 01_conteos_y_conciliacion.sql ====================
 +--------------------------------+--------+---------+--------+
@@ -92,7 +92,7 @@ Bases: jardineria y staging_jardineria (cargadas desde las copias de seguridad d
 | 5.5 Ventas con estado fuera de la lista (Entregado, Pendiente, Rechazado)     |                  0 |
 | 5.6 stg_tiempo: id_fecha no coincide con la fecha                             |                  0 |
 | 5.7 stg_tiempo: día, mes, trimestre o año no coinciden con la fecha           |                  0 |
-| 5.8 Textos con letras dañadas (tildes mal guardadas) en staging               |                  6 |
+| 5.8 Textos con letras dañadas (tildes mal guardadas) en staging               |                  1 |
 | 5.9 Textos con letras dañadas en productos del origen                         |                  4 |
 | 5.10 Pedidos con fecha esperada antes de la fecha del pedido                  |                  4 |
 | 5.11 Pedidos entregados antes de la fecha del pedido                          |                  3 |
@@ -118,11 +118,6 @@ Bases: jardineria y staging_jardineria (cargadas desde las copias de seguridad d
 +--------------+--------+---------------------------------------+
 | tabla        | llave  | texto                                 |
 +--------------+--------+---------------------------------------+
-| stg_cliente  | 1      | Sin regiÃ³n                           |
-| stg_cliente  | 3      | Sin regiÃ³n                           |
-| stg_cliente  | 4      | Sin regiÃ³n                           |
-| stg_cliente  | 31     | Sin regiÃ³n                           |
-| stg_cliente  | 32     | Sin regiÃ³n                           |
 | stg_producto | OR-144 | Wisteria Sinensis INJERTADAS DECÃ“    |
 +--------------+--------+---------------------------------------+
 +-----------+--------------+----------------+---------------+-----------+

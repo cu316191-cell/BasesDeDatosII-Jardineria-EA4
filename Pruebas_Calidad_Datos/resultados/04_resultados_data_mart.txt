@@ -1,0 +1,30 @@
+RESULTADOS DE LA PRUEBA 07 - CALIDAD DEL DATA MART (después de las mejoras)
+
++-----------------------+---------+-----------+--------+
+| prueba                | staging | data_mart | estado |
++-----------------------+---------+-----------+--------+
+| 7.1 Productos         |     276 |       276 | OK     |
+| 7.2 Clientes          |      36 |        36 | OK     |
+| 7.3 Líneas de venta   |     285 |       285 | OK     |
+| 7.4 Unidades vendidas |    8037 |      8037 | OK     |
++-----------------------+---------+-----------+--------+
++--------------------+-----------+-----------+--------+
+| prueba             | staging   | data_mart | estado |
++--------------------+-----------+-----------+--------+
+| 7.5 Dinero vendido | 206523.00 | 206523.00 | OK     |
++--------------------+-----------+-----------+--------+
++------------------------------------------------------------+--------------------+
+| prueba                                                     | filas_con_problema |
++------------------------------------------------------------+--------------------+
+| 7.6 Ventas en cuarentena (rechazo_ventas_etl)              |                  0 |
+| 7.7 Ventas sin producto                                    |                  0 |
+| 7.8 Ventas sin fecha                                       |                  0 |
+| 7.9 Ventas sin cliente                                     |                  0 |
+| 7.10 Ventas repetidas (mismo pedido y producto)            |                  0 |
+| 7.11 Ventas con importe mal calculado                      |                  0 |
+| 7.12 Ventas con un cliente distinto al del pedido original |                  0 |
+| 7.13 Días que faltan en el calendario (dim_tiempo)         |                  0 |
+| 7.14 Textos con tildes dañadas en dim_producto             |                  0 |
+| 7.15 Textos con tildes dañadas en dim_cliente              |                  0 |
+| 7.16 Clientes con país distinto a los de la tabla oficina  |                  0 |
++------------------------------------------------------------+--------------------+
