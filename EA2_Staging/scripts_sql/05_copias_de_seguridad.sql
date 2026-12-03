@@ -1,0 +1,13 @@
+-- =============================================================
+-- 05.  Desde MySQL Workbench así:
+--   1. Menú Server > Data Export.
+--   2. Marcar la base jardineria.
+--   3. Elegir "Export to Self-Contained File" y escribir la ruta
+--      del archivo, por ejemplo: C:\Backups\jardineria_backup.sql
+--   4. Marcar "Include Create Schema" y clic en "Start Export".
+--   5. Repetir con staging_jardineria
+--      (archivo: staging_jardineria_backup.sql).
+--
+-- Para restaurar una copia: Server > Data Import >
+-- "Import from Self-Contained File" > Start Import.
+-- =============================================================
