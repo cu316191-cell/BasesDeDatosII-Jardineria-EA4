@@ -1,10 +1,10 @@
 # Proyecto integrador: repositorio de todas las actividades (Jardinería)
 
-**Asignatura:** Bases de Datos II
-**Programa:** Ingeniería de Software y Datos
-**Estudiante:** Esteban Guevara Estrada
-**Docente:** Carolina Márquez Narváez
-**Institución:** Institución Universitaria Digital de Antioquia
+- **Asignatura:** Bases de Datos II
+- **Programa:** Ingeniería de Software y Datos
+- **Estudiante:** Esteban Guevara Estrada
+- **Docente:** Carolina Márquez Narváez
+- **Institución:** Institución Universitaria Digital de Antioquia
 
 Este repositorio reúne el trabajo hecho con la base de datos **Jardinería**: el diseño del modelo estrella (EA1), la base staging (EA2) y las pruebas que revisan la calidad de los datos (EA4).
 
